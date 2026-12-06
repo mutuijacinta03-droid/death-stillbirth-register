@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Death & Stillbirth Notification Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Death &amp; Stillbirth Notification Register</h1>
+      <p class="subtitle">Mortality &amp; Stillbirth Logging, Notification Status &amp; Civil Registration Export</p>
+    </div>
+    <div class="header-actions">
+      <button id="exportRegisterBtn" class="btn btn-primary">Export Register (CSV)</button>
+      <button id="resetRegisterBtn" class="btn btn-danger">Reset All</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Logged</span>
+        <strong id="totalCasesKpi">0</strong>
+      </div>
+      <div class="stat-card warn">
+        <span class="stat-label">Pending Notification</span>
+        <strong id="pendingCasesKpi">0</strong>
+      </div>
+      <div class="stat-card info">
+        <span class="stat-label">Notified</span>
+        <strong id="notifiedCasesKpi">0</strong>
+      </div>
+      <div class="stat-card success">
+        <span class="stat-label">Completed</span>
+        <strong id="completedCasesKpi">0</strong>
+      </div>
+    </section>
+
+    <!-- Entry Form -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Log Death or Stillbirth Notification</h2>
+        <span class="hint">Cycle status directly in the table as notification &amp; registration progress</span>
+      </div>
+
+      <form id="notificationForm" class="form-grid">
+        <label class="field">
+          <span>Serial / IP / Ref No.</span>
+          <input type="text" id="serialNo" placeholder="e.g. DSN-2026-014" required />
+        </label>
+
+        <label class="field">
+          <span>Outcome Type</span>
+          <select id="outcomeType" required>
+            <option value="Facility Death">Facility Death</option>
+            <option value="Brought-In Dead (BID)">Brought-In Dead (BID)</option>
+            <option value="Fresh Stillbirth (FSB)">Fresh Stillbirth (FSB)</option>
+            <option value="Macerated Stillbirth (MSB)">Macerated Stillbirth (MSB)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Deceased / Infant Name or Ref</span>
+          <input type="text" id="subjectName" placeholder="e.g. Baby of A.M. / J.K." required />
+        </label>
+
+        <label class="field">
+          <span>Sex</span>
+          <select id="sexSelect" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Undetermined">Undetermined</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Age / Gestation</span>
+          <input type="text" id="ageValue" placeholder="e.g. 42 yrs / 6 mos / 38 wks" required />
+        </label>
+
+        <label class="field">
+          <span>Date of Event</span>
+          <input type="date" id="eventDate" required />
+        </label>
+
+        <label class="field">
+          <span>Ward / Unit / Maternity</span>
+          <select id="unitName" required>
+            <option value="Maternity Ward">Maternity Ward</option>
+            <option value="Labour Ward">Labour Ward</option>
+            <option value="Medical Ward">Medical Ward</option>
+            <option value="Surgical Ward">Surgical Ward</option>
+            <option value="Paediatric Ward">Paediatric Ward</option>
+            <option value="Casualty / OPD">Casualty / OPD</option>
+            <option value="HDU / ICU">HDU / ICU</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Underlying / Primary Cause</span>
+          <input type="text" id="causeText" placeholder="e.g. Severe pneumonia / Birth asphyxia" required />
+        </label>
+
+        <label class="field">
+          <span>Next of Kin / Informant</span>
+          <input type="text" id="informantName" placeholder="Name & relationship / contact" required />
+        </label>
+
+        <label class="field">
+          <span>Notification Status</span>
+          <select id="notificationStatus">
+            <option value="Pending">Pending</option>
+            <option value="Notified">Notified</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Notification / Permit Ref</span>
+          <input type="text" id="permitRef" placeholder="Optional permit / B1 no." />
+        </label>
+
+        <label class="field span-2">
+          <span>Remarks / Certification Notes</span>
+          <input type="text" id="remarksInput" placeholder="Certifying clinician, post-mortem/referral note, etc." />
+        </label>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Save Notification</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Register Table -->
+    <section class="card">
+      <div class="table-controls">
+        <h2>Notification Register</h2>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="Search serial, name, cause, unit..." />
+          <select id="outcomeFilter">
+            <option value="ALL">All Outcomes</option>
+            <option value="Facility Death">Facility Death</option>
+            <option value="Brought-In Dead (BID)">Brought-In Dead (BID)</option>
+            <option value="Fresh Stillbirth (FSB)">Fresh Stillbirth (FSB)</option>
+            <option value="Macerated Stillbirth (MSB)">Macerated Stillbirth (MSB)</option>
+          </select>
+          <select id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Notified">Notified</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Serial / Ref</th>
+              <th>Outcome</th>
+              <th>Name / Ref</th>
+              <th>Sex</th>
+              <th>Age / Gest.</th>
+              <th>Date</th>
+              <th>Unit</th>
+              <th>Cause</th>
+              <th>Informant</th>
+              <th>Permit / Ref</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="registerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
